@@ -1,0 +1,20 @@
+services:
+  backend:
+    build: ./backend
+    container_name: fruitguard-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+    restart: always
+
+  db:
+    image: postgres:16
+    container_name: fruitguard-db
+    restart: always
+    environment:
+      POSTGRES_USER: fruitguard
+      POSTGRES_PASSWORD: REDACTED_PASSWORD
+      POSTGRES_DB: fruitguard_db
+    ports:
+      - "5432:5432"
