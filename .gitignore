@@ -1,0 +1,27 @@
+# Python
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+
+# Uploads
+backend/uploads/
+
+# Database
+backend/*.db
+
+# Env
+backend/.env
+.env
+
+# Node
+frontend/node_modules/
+
+# Build
+frontend/dist/
+
+# Dataset
+dataset/
+
+# OS
+.DS_Store
+Thumbs.db
