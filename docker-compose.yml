@@ -1,20 +1,85 @@
-services:
-  backend:
-    build: ./backend
-    container_name: fruitguard-api
-    ports:
-      - "8000:8000"
-    volumes:
-      - ./backend:/app
-    restart: always
 
+services:
   db:
     image: postgres:16
     container_name: fruitguard-db
-    restart: always
+    restart: unless-stopped
+
     environment:
-      POSTGRES_USER: fruitguard
-      POSTGRES_PASSWORD: REDACTED_PASSWORD
-      POSTGRES_DB: fruitguard_db
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    networks:
+      - fruitguard-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+
+    container_name: fruitguard-api
+    restart: unless-stopped
+
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
+
+    networks:
+      - fruitguard-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: fruitguard-web
+    restart: unless-stopped
+
     ports:
-      - "5432:5432"
+      - "127.0.0.1:8080:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - fruitguard-network
+
+volumes:
+  postgres_data:
+    external: true
+    name: ${POSTGRES_VOLUME}
+
+networks:
+  fruitguard-network:
+    driver: bridge

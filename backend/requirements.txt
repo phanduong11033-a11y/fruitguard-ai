@@ -4,3 +4,5 @@ python-multipart
 pillow
 ultralytics
 opencv-python-headless
+psycopg[binary]
+python-dotenv

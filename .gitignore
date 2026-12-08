@@ -25,3 +25,86 @@ dataset/
 # OS
 .DS_Store
 Thumbs.db
+# AI Datasets
+dataset_raw/
+dataset_v2/
+dataset_v2_binary/
+
+# AI Training Results
+runs/
+backend/runs/
+
+# Dataset Archives
+dataset_v2_binary.zip
+
+# Backup Files
+*.bak
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Backup files
+*.bak
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Database backups
+backups/
+*.dump
+
+# Backup files
+*.bak
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Frontend
+node_modules/
+dist/
+
+# Temporary files
+uploads/
+*.log
+# Python virtual environments
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.pyc
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node.js
+node_modules/
+dist/
+
+# Training datasets
+/dataset_raw/
+/dataset_detection/
+/dataset_detection_final/
+/dataset_detection_ready/
+/dataset_detection_review/
+/manual_labeling/
+/priority_labeling/
+/dataset_detection_ready.zip
+
+# Temporary files and backups
+backups/
+backend/uploads/
+*.dump
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
